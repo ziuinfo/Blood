@@ -3,11 +3,16 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Blood - Mobile Web App</title>
+<title>RESCUE-The Blood Heros Community</title>
 <link rel="preconnect" href="https://fonts.gstatic.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* ==============================================
+  THEME VARIABLES (UPDATED FOR LIGHT/DARK)
+  ==============================================
+  */
   :root{
+    /* Dark Mode (Default) */
     --bg:#071022;
     --card:#0b1220;
     --accent:#e11d48;
@@ -20,9 +25,37 @@
     --header-h:64px;
     --footer-h:86px;
     --active-color: #e11d48;
+    --text-color: var(--white);
+    --bg-gradient: linear-gradient(180deg,#061426 0%, #071022 100%);
+    --shadow: 0 4px 8px rgba(0,0,0,0.3);
   }
+
+  /* Light Theme Overrides (Deeper Light for Eye Comfort) */
+  .light-mode {
+    --bg: #f3f4f6; /* Slightly deeper background */
+    --card: #ffffff;
+    --accent: #e11d48;
+    --muted: #6b7280;
+    --white: #1f2937; /* Dark text in light mode */
+    --glass-border: rgba(0,0,0,0.1);
+    --bg-gradient: linear-gradient(180deg,#e5e7eb 0%, #f3f4f6 100%);
+    --text-color: #1f2937;
+    --active-color: #e11d48;
+    --shadow: 0 4px 8px rgba(0,0,0,0.08);
+  }
+  
+  /* ==============================================
+  GENERAL STYLES
+  ==============================================
+  */
   *{box-sizing:border-box}
-  html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#061426 0%, #071022 100%);color:var(--white);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow:hidden}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:var(--bg-gradient);color:var(--text-color);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow:hidden}
+  
+  /* Utilities */
+  .muted{color:var(--muted);font-size:13px}
+  .small{font-size:12px}
+  
+  /* Loading Screen (Updated for CORNER) */
   #loadingScreen {
     position: fixed;
     inset: 0;
@@ -42,7 +75,7 @@
     font-weight: 900;
     opacity: 0;
     transform: scale(0.5) translateY(60px);
-    color: #e11d48;
+    color: var(--accent);
     text-shadow: 0 0 12px rgba(225,29,72,0.4);
     animation: riseUp 0.6s ease forwards;
   }
@@ -51,6 +84,7 @@
   #squidIntro .letter:nth-child(3){ animation-delay: 0.4s; }
   #squidIntro .letter:nth-child(4){ animation-delay: 0.6s; }
   #squidIntro .letter:nth-child(5){ animation-delay: 0.8s; }
+  #squidIntro .letter:nth-child(6){ animation-delay: 1.0s; } /* New delay for the 6th letter 'R' */
   @keyframes riseUp {
     0%   { opacity: 0; transform: scale(0.5) translateY(60px) rotate(-8deg); }
     60%  { opacity: 1; transform: scale(1.2) translateY(0) rotate(3deg); }
@@ -72,18 +106,43 @@
     to {opacity: 1;}
   }
   #app{display:none;height:100%;width:100%;position:relative;overflow:hidden}
-  header.app-header{position:fixed;top:0;left:0;right:0;height:var(--header-h);display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-bottom:1px solid var(--glass-border);z-index:30}
+
+/* ==============================================
+নতুন CSS: CORNER এর নিচে সাবটাইটেল 
+==============================================
+*/
+#loadingSubtitle {
+    margin-top: 10px; /* CORNER থেকে একটু নিচে নামানোর জন্য */
+    font-size: 16px; 
+    font-weight: 300;
+    color: #a43; /* #loadingFrom এর মতো একই রঙ ব্যবহার করা হলো */
+    opacity: 0;
+    animation: fadeIn 1s ease forwards;
+    animation-delay: 1.2s; /* CORNER এর অ্যানিমেশন শেষ হওয়ার পরপরই এটি ফেড ইন হবে */
+}
+
+  /* Header (Unchanged) */
+  header.app-header{position:fixed;top:0;left:0;right:0;height:var(--header-h);display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(7, 16, 34, 0.8);border-bottom:1px solid var(--glass-border);z-index:30; backdrop-filter: blur(6px);}
+  .light-mode header.app-header{background:rgba(243, 244, 246, 0.9); border-bottom:1px solid rgba(0,0,0,0.1);}
   .brand{display:flex;align-items:center;gap:12px;cursor:pointer;}
-  .drop{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:24px}
+  .drop{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:24px; background: }
   .brand h1{font-size:18px;margin:0}
-  .menu-btn{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid var(--glass-border);background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent)}
-  #menuOverlay{position:fixed;inset:0;background:rgba(2,6,23,0.8);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:60;padding:20px}
+  .menu-btn{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid var(--glass-border);background:rgba(255,255,255,0.01)}
+  .light-mode .menu-btn{background:rgba(0,0,0,0.05); border:1px solid rgba(0,0,0,0.1);}
+  
+  /* Menu Overlay (Unchanged) */
+  #menuOverlay{position:fixed;inset:0;background:rgba(2,6,23,0.9);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:60;padding:20px}
+  .light-mode #menuOverlay{background:rgba(243, 244, 246, 0.95); backdrop-filter:blur(6px);}
   #menuOverlay.visible{display:flex}
-  #menuOverlay .closeX{position:absolute;top:18px;right:18px;font-size:28px;cursor:pointer}
-  #menuOverlay .menuItem{width:100%;max-width:420px;background:linear-gradient(180deg,#071022, #08122a);border-radius:12px;padding:16px;margin:8px 0;border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+  #menuOverlay .closeX{position:absolute;top:18px;right:18px;font-size:28px;cursor:pointer; color: var(--text-color)}
+  #menuOverlay .menuItem{width:100%;max-width:420px;background:var(--card);border-radius:12px;padding:16px;margin:8px 0;border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:space-between;cursor:pointer; transition: background 0.2s;}
+  #menuOverlay .menuItem:hover{background: rgba(225,29,72,0.1);}
+  .light-mode #menuOverlay .menuItem:hover{background: rgba(225,29,72,0.05);}
   #menuOverlay .menuItem h3{margin:0;font-size:18px}
   #menuOverlay .menuItem p{margin:0;color:var(--muted);font-size:13px}
-  main{position:absolute;inset:var(--header-h) 0 var(--footer-h) 0; -webkit-overflow-scrolling: touch}
+
+  /* Main Content Area (Unchanged) */
+  main{position:absolute;inset:var(--header-h) 0 var(--footer-h) 0; -webkit-overflow-scrolling: touch; overflow-y: auto;}
   .page {
     display: none;
     position: absolute;
@@ -93,40 +152,63 @@
     opacity: 0;
     transition: opacity 0.4s ease-in-out;
     padding: 12px 14px;
-    overflow: auto;
-    height: 100%;
+    overflow-x: hidden;
+    min-height: 100%;
   }
   .page.active {
     display: block;
     opacity: 1;
   }
   .grid{display:grid;grid-template-columns:repeat(1,1fr);gap:12px}
-  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:12px;border:1px solid var(--glass-border);display:flex;gap:12px;align-items:center;cursor:pointer;}
-  .card.clickable:hover{opacity:0.8;}
+
+  /* Card Styles (Unchanged) */
+  .card{background:var(--card);padding:12px;border-radius:12px;border:1px solid var(--glass-border);display:flex;gap:12px;align-items:center;cursor:pointer; box-shadow: var(--shadow); transition: transform 0.2s;}
+  .card.clickable:hover{transform: translateY(-2px); opacity: 0.95;}
   .avatar{width:56px;height:56px;border-radius:12px;background:linear-gradient(180deg,#0b1220,#09101a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:var(--white);border:1px solid rgba(255,255,255,0.04)}
+  .light-mode .avatar{background:#e5e7eb; color:var(--text-color); border:1px solid rgba(0,0,0,0.1);}
   .card-body{flex:1}
   .name-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .meta{font-size:13px;color:var(--muted);margin-top:6px}
   .tag{padding:6px 8px;border-radius:999px;font-weight:700;font-size:12px}
   .eligible{background:rgba(22,163,74,0.14);color:var(--success);border:1px solid rgba(22,163,74,0.08)}
   .not-eligible{background:rgba(239,68,68,0.06);color:var(--danger);border:1px solid rgba(239,68,68,0.06)}
-  .blood-group{font-size:18px;font-weight:800;letter-spacing:0.6px}
+  .blood-group{font-size:18px;font-weight:800;letter-spacing:0.6px; color: var(--accent);}
   .ratings { color: #f5b041; }
   .rating-star { font-size: 16px; margin: 0 1px; }
+
+  /* Emergency Card (Unchanged) */
+  .emergency-card {
+      background: linear-gradient(135deg, var(--accent), #cc0c36); 
+      color: white; 
+      padding: 16px; 
+      border-radius: 12px; 
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 16px rgba(225,29,72,0.4);
+      margin-bottom: 12px;
+  }
+  .blood-group-large {
+      font-size: 24px;
+      font-weight: 900;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.2);
+  }
+
+  /* Add Page (Unchanged) */
   .add-center{display:flex;align-items:center;justify-content:center;height:60vh;flex-direction:column}
   
-  /* Plus icon professional design */
+  /* Plus icon professional design (Unchanged) */
   .big-plus{
     width: 120px;
     height: 120px;
-    border-radius: 25px; /* More rounded corners for a modern look */
+    border-radius: 25px; 
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 60px; /* Larger plus sign */
-    color: var(--white);
+    font-size: 60px; 
+    color: var(--text-color);
     background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--glass-border);
     cursor: pointer;
     position: relative;
     overflow: hidden;
@@ -134,26 +216,19 @@
     box-shadow: 0 8px 30px rgba(225, 29, 72, 0.2), inset 0 0 10px rgba(255, 255, 255, 0.1);
 }
 
-.big-plus::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0) 100%);
-    transform: translateX(-100%) skewX(-30deg);
-    transition: transform 0.6s ease;
+.light-mode .big-plus{
+    color: var(--text-color);
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 30px rgba(225, 29, 72, 0.2), inset 0 0 10px rgba(0, 0, 0, 0.1);
 }
-
 .big-plus:hover {
     transform: scale(1.05) translateY(-5px);
     border-color: rgba(225, 29, 72, 0.6);
     box-shadow: 0 12px 40px rgba(225, 29, 72, 0.4), inset 0 0 15px rgba(255, 255, 255, 0.2);
 }
 
-.big-plus:hover::before {
-    transform: translateX(100%) skewX(-30deg);
-}
-
-  /* Spinning animation */
+  /* Spinning animation (Unchanged) */
   @keyframes spin {
     0% { transform: rotate(0deg) scale(1); }
     50% { transform: rotate(180deg) scale(1.1); }
@@ -164,12 +239,13 @@
     animation: spin 0.6s ease-in-out;
   }
   
+  /* Footer Navigation (Unchanged) */
   footer.app-footer {
     position: fixed;
     left: 50%;
     transform: translateX(-50%);
     bottom: 10px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    background: rgba(7, 16, 34, 0.8);
     padding: 8px 10px;
     border-radius: 10px;
     display: flex;
@@ -178,9 +254,14 @@
     max-width: 450px;
     z-index: 40;
     border: 0.1px solid var(--glass-border);
-    backdrop-filter: blur(6px);
-    /* Updated gap value */
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 12px rgba(0,0,0,0.5);
     gap: 8px; 
+  }
+  .light-mode footer.app-footer {
+      background: rgba(255,255,255,0.9);
+      border: 0.1px solid rgba(0,0,0,0.1);
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
   }
   .nav-btn {
     width: 56px;
@@ -195,26 +276,51 @@
     color: var(--muted);
     gap: 6px;
     transition: all 0.3s ease;
+    position: relative;
   }
   .nav-btn.active {
     color: var(--active-color);
     font-weight: 600;
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: rgba(225, 29, 72, 0.1);
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 0 10px rgba(225, 29, 72, 0.2);
+  }
+  .light-mode .nav-btn.active {
+      background-color: rgba(225, 29, 72, 0.1);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1), 0 0 10px rgba(225, 29, 72, 0.2);
   }
   .nav-btn.active svg {
     color: var(--active-color);
   }
-  .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;z-index:70;padding:18px}
+  .nav-btn.has-emergency::after {
+      content: '';
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 8px;
+      height: 8px;
+      background: var(--danger);
+      border-radius: 50%;
+      box-shadow: 0 0 4px var(--danger);
+  }
+
+  /* Modal Styles (Unchanged) */
+  .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.8);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:70;padding:18px}
+  .light-mode .modal-backdrop{background:rgba(243, 244, 246, 0.95);}
   .modal-backdrop.visible{display:flex}
-  .modal{width:100%;max-width:640px;background:linear-gradient(180deg,#071022,#04101a);border-radius:12px;padding:18px;border:1px solid var(--glass-border)}
+  .modal{width:100%;max-width:640px;background:var(--card);border-radius:12px;padding:18px;border:1px solid var(--glass-border); color: var(--text-color); box-shadow: var(--shadow);}
+  
+  /* Review Card (Unchanged) */
   .review-card {
-    background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+    background: var(--bg);
     border: 1px solid var(--glass-border);
     border-radius: 10px;
     padding: 10px;
     margin-bottom: 8px;
+  }
+  .light-mode .review-card {
+      background: #f8fafc;
+      border: 1px solid rgba(0,0,0,0.1);
   }
   .review-header {
     display: flex;
@@ -225,329 +331,366 @@
     font-size: 12px;
     color: var(--muted);
   }
-  .auth-compact{max-width:420px;margin:20px auto;background:linear-gradient(180deg,#07101a,#04101a);padding:14px;border-radius:12px;border:1px solid var(--glass-border)}
-  .auth-compact input, .auth-compact select, .auth-compact textarea{width:100%;padding:10px;margin-top:8px;border-radius:10px;border:1px solid var(--glass-border);background:transparent;color:var(--white)}
-  .auth-compact .row{display:flex;gap:8px}
-  .btn{padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+
+  /* Auth Form Container (Used for Modals) (Unchanged) */
+  .auth-form-container {
+      padding: 24px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--glass-border);
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto; 
+      box-shadow: var(--shadow);
+      animation: fadeInScale 0.4s ease-out;
+  }
+  .auth-form-container h3 { margin-top: 0; }
+  
+  @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+  }
+
+  /* Form Elements (Unchanged) */
+  .input-group { margin-bottom: 12px; }
+  .input-group label { display: block; font-size: 14px; margin-bottom: 4px; color: var(--muted); }
+  
+  .auth-form-container input, 
+  .auth-form-container select, 
+  .auth-form-container textarea {
+      width:100%;
+      padding:10px;
+      border-radius:10px;
+      border:1px solid var(--glass-border);
+      background:var(--bg);
+      color:var(--text-color);
+      transition: border-color 0.2s, background 0.2s;
+  }
+  .light-mode .auth-form-container input, 
+  .light-mode .auth-form-container select, 
+  .light-mode .auth-form-container textarea {
+      border:1px solid rgba(0,0,0,0.15); 
+      background: #f8fafc;
+  }
+  .auth-form-container input:focus, 
+  .auth-form-container select:focus, 
+  .auth-form-container textarea:focus {
+      border-color: var(--accent);
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(225,29,72,0.3);
+  }
+  .auth-form-container .row{display:flex;gap:8px}
+
+  /* Buttons (Unchanged) */
+  .btn{padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700; transition: all 0.2s;}
   .btn.primary{background:linear-gradient(90deg,#ff6b86,#e11d48);color:white}
-  .btn.ghost{background:transparent;border:1px solid var(--glass-border);color:var(--white)}
-  .muted{color:var(--muted);font-size:13px}
-  .small{font-size:12px}
-  a.link{color:#ffd2db;text-decoration:none}
-  @media(min-width:720px){
-    main{inset:84px 80px 110px 80px}
-    .grid{grid-template-columns:repeat(2,1fr)}
-  }
-  .search-input-group {
-    display: flex;
+  .btn.primary:hover{background:linear-gradient(90deg,#e11d48,#ff6b86); transform: translateY(-1px);}
+  .btn.ghost{background:transparent;border:1px solid var(--glass-border);color:var(--text-color)}
+  .btn.ghost:hover{background: rgba(255,255,255,0.05); transform: translateY(-1px);}
+  .light-mode .btn.ghost{border:1px solid rgba(0,0,0,0.15); color:var(--text-color);}
+  .light-mode .btn.ghost:hover{background: rgba(0,0,0,0.05);}
+  .btn.locked {
+    background: transparent;
+    border: 1px solid var(--muted); 
+    color: var(--muted);
+    cursor: not-allowed;
+    display: inline-flex;
     align-items: center;
-    border-radius: 12px;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid var(--glass-border);
-    padding: 6px;
+    gap: 8px;
+    opacity: 0.8;
+    padding: 10px 14px; 
+    font-weight: 700;
+    border-radius: 10px;
+    transition: none; /* Lock transition */
   }
-  #searchInput {
-    flex: 1;
-    background: transparent;
-    color: var(--white);
-    border: none;
-    padding: 6px 10px;
-    font-size: 16px;
-    outline: none;
+  .btn.emergency {
+      background: var(--danger);
+      color: white;
   }
-  #searchInput::placeholder {
-    color: var(--muted);
+  .btn-group {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
   }
-  #clearSearch {
-    background: transparent;
-    border: none;
-    color: var(--muted);
-    font-size: 18px;
-    cursor: pointer;
-    padding: 0 8px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-  }
-  #clearSearch.visible {
-    opacity: 1;
-    pointer-events: auto;
-  }
+
+  /* Logout Modal Specific Styles (Unchanged) */
   #logoutReasonModal {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(2,6,23,0.6);
+    background: rgba(2,6,23,0.8);
+    backdrop-filter: blur(6px);
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 70;
     padding: 18px;
   }
-  .auth-form-container {
-      padding: 24px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      max-width: 420px;
-      width: 100%;
-      margin: 20px auto;
-      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-      animation: fadeInScale 0.4s ease-out;
+  .light-mode #logoutReasonModal {
+      background: rgba(243, 244, 246, 0.95);
   }
-  @keyframes fadeInScale {
-      from { opacity: 0; transform: scale(0.9); }
-      to { opacity: 1; transform: scale(1); }
+  #logoutReasonModal textarea {
+      color: var(--text-color);
+      background: var(--bg);
+      border: 1px solid var(--glass-border);
   }
-  .auth-form-container h3 {
-      text-align: center;
-      margin-top: 0;
-      color: var(--white);
-      font-size: 24px;
-      font-weight: 700;
-      text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+  .light-mode #logoutReasonModal textarea {
+      background: #f8fafc;
+      border: 1px solid rgba(0,0,0,0.15);
   }
-  .auth-form-container p {
-      font-size: 14px;
-      text-align: center;
-      color: var(--muted);
-      margin-bottom: 24px;
-  }
-  .auth-form-container .input-group {
-      margin-bottom: 16px;
-  }
-  .auth-form-container label {
-      display: block;
-      margin-bottom: 6px;
-      color: var(--muted);
-      font-size: 14px;
-  }
-  .auth-form-container input, .auth-form-container select, .auth-form-container textarea {
-      width: 100%;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--white);
-      font-size: 16px;
-      outline: none;
-      transition: border-color 0.3s, background 0.3s;
-  }
-  .auth-form-container input:focus, .auth-form-container select:focus, .auth-form-container textarea:focus {
-      border-color: var(--accent);
-      background: rgba(255, 255, 255, 0.1);
-  }
-  .auth-form-container .btn-group {
+
+  /* ------------------------------------------------ */
+  /* --- UPDATED SEARCH INPUT STYLING ---             */
+  /* ------------------------------------------------ */
+  .search-input-group {
+      position: relative;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-top: 24px;
+      margin-bottom: 16px; /* Increased margin for better separation */
+      box-shadow: var(--shadow); /* Added subtle shadow */
+      border-radius: 12px;
+      overflow: hidden; 
   }
-  .auth-form-container .btn {
-      flex: 1;
-      margin: 0 4px;
-      border-radius: 10px;
-      padding: 12px;
-      transition: transform 0.2s, box-shadow 0.2s;
+
+  #searchInput {
+      width:100%;
+      padding:12px 14px; /* Increased padding */
+      padding-right: 50px !important; /* Make room for the clear button */
+      border-radius:12px !important;
+      border:1px solid var(--glass-border) !important;
+      background:var(--card) !important; /* Used card background */
+      color:var(--text-color) !important;
+      font-size: 16px;
+      transition: border-color 0.2s, background 0.2s;
   }
-  .auth-form-container .btn.primary {
-      background: linear-gradient(90deg, #ff6b86, #e11d48);
-      color: white;
-      box-shadow: 0 4px 15px rgba(225, 29, 72, 0.4);
+
+  .light-mode #searchInput {
+      background: #ffffff !important;
+      border:1px solid rgba(0,0,0,0.1) !important;
   }
-  .auth-form-container .btn.primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.6);
+
+  #searchInput:focus {
+      border-color: var(--accent) !important;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(225,29,72,0.3);
   }
-  .auth-form-container .btn.ghost {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: var(--white);
-      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05);
+
+  #clearSearch {
+      position: absolute;
+      right: 4px; /* Adjusted position */
+      width: 40px; /* Made larger target area */
+      height: 40px;
+      border-radius: 50%;
+      background: transparent; /* Changed to transparent */
+      color: var(--muted); /* Use muted color for the icon */
+      border: none;
+      cursor: pointer;
+      font-size: 20px; /* Larger icon */
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, color 0.2s;
+      z-index: 10;
   }
-  .auth-form-container .btn.ghost:hover {
-      transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.1);
-      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.1);
+  
+  #clearSearch:hover {
+      color: var(--accent); /* Hover effect */
   }
-  .auth-form-container .text-link {
-      text-align: center;
-      margin-top: 16px;
+
+  #clearSearch.visible {
+      opacity: 1;
+      pointer-events: auto;
   }
-  .btn.emergency {
-    width: 100%;
-    background: linear-gradient(90deg, #ff4c4c, #e52e2e);
-    color: white;
-    padding: 14px;
-    border-radius: 12px;
-    font-weight: 700;
-    border: none;
-    cursor: pointer;
-    box-shadow: 0 4px 15px rgba(229, 46, 46, 0.4);
-    transition: transform 0.2s, box-shadow 0.2s;
+  /* ------------------------------------------------ */
+
+  /* Contact Card (Unchanged) */
+  .contact-card {
+      margin-top: 30px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--glass-border);
   }
-  .btn.emergency:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(229, 46, 46, 0.6);
+  .contact-header h4 {
+      margin: 0 0 12px 0;
+      color: var(--accent);
+      border-bottom: 1px dashed var(--glass-border);
+      padding-bottom: 8px;
   }
-  .emergency-card {
-    background: linear-gradient(180deg, #ff4c4c, #e52e2e);
-    color: white;
-    padding: 16px;
-    border-radius: 12px;
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    margin-bottom: 12px;
-    box-shadow: 0 8px 32px 0 rgba(229, 46, 46, 0.4);
-    animation: pulse 1.5s infinite;
+  .light-mode .contact-header h4 {
+      border-bottom: 1px dashed rgba(0,0,0,0.1);
   }
-  .emergency-card .blood-group-large {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: #fff;
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
-      background: rgba(0, 0, 0, 0.15);
-      padding: 8px 16px;
+  .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+  }
+  .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: var(--bg);
+      color: var(--text-color);
+      text-decoration: none;
+      border: 1px solid var(--glass-border);
+      transition: background 0.2s;
   }
-  @keyframes pulse {
-    0% {
-        transform: scale(1);
-        box-shadow: 0 0 10px rgba(229, 46, 46, 0.4), 0 0 0 0 rgba(229, 46, 46, 0.7);
-    }
-    50% {
-        transform: scale(1.02);
-        box-shadow: 0 0 20px rgba(229, 46, 46, 0.6), 0 0 0 10px rgba(229, 46, 46, 0);
-    }
-    100% {
-        transform: scale(1);
-        box-shadow: 0 0 10px rgba(229, 46, 46, 0.4), 0 0 0 0 rgba(229, 46, 46, 0);
-    }
+  .contact-item:hover {
+      background: var(--accent);
+      color: white;
   }
-  .emergency-profile-card {
-    background: rgba(229, 46, 46, 0.1);
-    border: 1px solid rgba(229, 46, 46, 0.3);
-    border-radius: 12px;
-    padding: 16px;
-    text-align: center;
+  .light-mode .contact-item {
+      background: #f8fafc;
+      border: 1px solid rgba(0,0,0,0.1);
   }
-  .btn.small {
-    padding: 8px 12px;
-    font-size: 14px;
+  .light-mode .contact-item:hover {
+      background: var(--accent);
+      color: white;
   }
-  /* New emergency icon pulse effect */
-  @keyframes emergency-pulse {
-      0%, 100% {
-          color: #ef4444; /* Red */
-      }
-      50% {
-          color: #f59e0b; /* Yellow */
-      }
+  .contact-item svg {
+      width: 18px;
+      height: 18px;
   }
-  .nav-btn.has-emergency svg {
-      animation: emergency-pulse 1s infinite;
-  }
-  /* Custom Calendar Styles */
+
+  /* Calendar Modal (Unchanged) */
   .custom-calendar-modal {
       position: fixed;
       inset: 0;
+      background: rgba(2,6,23,0.8);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
-      background: rgba(2, 6, 23, 0.8);
-      backdrop-filter: blur(6px);
       z-index: 80;
+      padding: 18px;
+  }
+  .light-mode .custom-calendar-modal {
+      background: rgba(243, 244, 246, 0.95);
   }
   .custom-calendar-modal.visible {
       display: flex;
   }
   .calendar-container {
       background: var(--card);
+      padding: 15px;
       border-radius: 12px;
-      padding: 16px;
-      width: 90%;
-      max-width: 320px;
       border: 1px solid var(--glass-border);
+      max-width: 320px;
+      width: 100%;
   }
   .calendar-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
   }
   .calendar-header h4 {
       margin: 0;
+      font-size: 16px;
+      font-weight: 600;
   }
   .calendar-header button {
-      background: transparent;
-      border: none;
-      color: var(--white);
-      font-size: 24px;
+      background: var(--bg);
+      color: var(--text-color);
+      border: 1px solid var(--glass-border);
+      padding: 8px 12px;
+      border-radius: 8px;
       cursor: pointer;
+  }
+  .light-mode .calendar-header button {
+      background: #f8fafc;
+      border: 1px solid rgba(0,0,0,0.1);
   }
   .calendar-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 4px;
       text-align: center;
-  }
-  .calendar-day, .calendar-date {
-      padding: 8px;
-      border-radius: 8px;
-  }
-  .calendar-day {
-      font-weight: 600;
-      color: var(--muted);
       font-size: 12px;
   }
+  .calendar-day {
+      font-weight: 700;
+      color: var(--accent);
+      padding: 5px 0;
+  }
   .calendar-date {
+      padding: 8px 0;
+      border-radius: 50%;
       cursor: pointer;
-      transition: background 0.2s, transform 0.2s;
+      transition: background 0.2s, color 0.2s;
   }
   .calendar-date:hover {
-      background: rgba(255, 255, 255, 0.1);
-      transform: scale(1.05);
+      background: rgba(225,29,72,0.1);
   }
   .calendar-date.current {
+      border: 1px solid var(--accent);
+  }
+  .calendar-date.selected {
       background: var(--accent);
       color: white;
   }
-  .calendar-date.selected {
-      background: var(--success);
-      color: white;
-  }
-  .calendar-date.disabled {
-      color: var(--muted);
-      cursor: not-allowed;
-      opacity: 0.5;
-  }
+  /* পুরো ইনপুট এবং আইকনকে একসাথে রাখার জন্য */
+.password-input-wrapper {
+    position: relative; /* আইকনকে পজিশন দেওয়ার জন্য এটি আবশ্যক */
+    display: flex;
+    align-items: center;
+}
+
+/* ইনপুট ফিল্ডকে সম্পূর্ণ চওড়া করুন এবং আইকনের জন্য জায়গা রাখুন */
+.password-input-wrapper input {
+    width: 100%;
+    padding-right: 40px !important; /* আইকনের জন্য জায়গা */
+}
+
+/* টগল আইকন স্টাইল */
+.toggle-password {
+    position: absolute; /* Wrapper এর সাপেক্ষে ফিক্সড */
+    right: 10px; /* ডান দিক থেকে দূরত্ব */
+    top: 50%;
+    transform: translateY(-50%); /* উল্লম্বভাবে মাঝখানে আনার জন্য */
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    color: var(--muted); 
+    padding: 5px;
+    z-index: 10;
+}
 </style>
+
 </head>
-<body>
+<body class="dark-mode">
 <div id="logoutReasonModal" class="modal-backdrop" style="display:none;">
     <div class="modal">
-        <h3>Logout</h3>
-        <p class="muted">কেনো লগআউট করতে চাচ্ছেন?</p>
+        <h3 id="logoutModalTitle">Logout</h3>
+        <p class="muted" id="logoutModalSubtitle">কেনো লগআউট করতে চাচ্ছেন? (ঐচ্ছিক)</p>
         <div style="margin-top:8px">
-            <textarea id="logoutReasonInput" rows="3" style="width:100%;border-radius:8px;padding:8px;border:1px solid var(--glass-border);background:transparent;color:var(--white)"></textarea>
+            <textarea id="logoutReasonInput" rows="3" style="width:100%;border-radius:8px;padding:8px;" placeholder="আপনার কারণ লিখুন..."></textarea>
             <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px">
-                <button class="btn ghost" onclick="document.getElementById('logoutReasonModal').style.display='none'">Cancel</button>
-                <button class="btn primary" id="logoutReasonSubmit">Submit & Logout</button>
+                <button class="btn ghost" id="logoutCancelBtn" onclick="document.getElementById('logoutReasonModal').style.display='none'">Cancel</button>
+                <button class="btn primary" id="logoutReasonSubmit">Logout</button> 
             </div>
         </div>
     </div>
 </div>
 <div id="loadingScreen">
   <div id="squidIntro">
-    <span class="letter">B</span>
-    <span class="letter">L</span>
-    <span class="letter">O</span>
-    <span class="letter">O</span>
-    <span class="letter">D</span>
+    <span class="letter">R</span>
+    <span class="letter">E</span>
+    <span class="letter">S</span>
+    <span class="letter">C</span>
+    <span class="letter">U</span>
+    <span class="letter">E</span>
   </div>
+  
+  <div id="loadingSubtitle"><h3>Rapid Emergency Support & Critical Urgent Effort</h3></div>
+  
   <div id="loadingFrom">from Appozi</div>
 </div>
 <div id="app" aria-hidden="true">
@@ -555,8 +698,8 @@
     <div class="brand" aria-hidden="false" onclick="scrollToTop()">
       <div class="drop">🩸</div>
       <div>
-        <h1>Blood</h1>
-        <div class="muted small">রক্তের সহায়তা</div>
+        <h1 id="brandTitle">RESCUE</h1>
+        <div class="muted small" id="brandSubtitle">রক্তের সহায়তা</div>
       </div>
     </div>
     <div style="display:flex;gap:10px;align-items:center">
@@ -570,22 +713,40 @@
     <div class="closeX" id="closeMenu" aria-label="Close menu">×</div>
     <div class="menuItem" id="aboutBtn" role="button" tabindex="0">
       <div>
-        <h3>About</h3>
-        <p class="muted">অ্যাপের কাজ ও উদ্দেশ্য</p>
+        <h3 id="aboutMenuTitle">About</h3>
+        <p class="muted" id="aboutMenuSubtitle">অ্যাপের কাজ ও উদ্দেশ্য</p>
       </div>
       <div>›</div>
     </div>
     <div class="menuItem" id="guidelinesBtn" role="button" tabindex="0">
       <div>
-        <h3>Guidelines</h3>
-        <p class="muted">ডোনারের সাথে আচরণ</p>
+        <h3 id="guidelinesMenuTitle">Guidelines</h3>
+        <p class="muted" id="guidelinesMenuSubtitle">ডোনারের সাথে আচরণ</p>
       </div>
       <div>›</div>
     </div>
+    <div class="menuItem" id="themeChangeBtn" role="button" tabindex="0">
+      <div>
+        <h3 id="themeMenuTitle">Change Theme</h3>
+        <p class="muted" id="themeMenuSubtitle">Dark / Light Mode</p>
+      </div>
+      <div>
+        <span id="currentTheme">Dark</span> ›
+      </div>
+    </div>
+    <div class="menuItem" id="languageChangeBtn" role="button" tabindex="0">
+      <div>
+        <h3 id="languageMenuTitle">Change Language</h3>
+        <p class="muted" id="languageMenuSubtitle">বাংলা / English</p>
+      </div>
+      <div>
+        <span id="currentLang">বাংলা</span> ›
+      </div>
+    </div>
     <div class="menuItem" id="logoutBtn" role="button" tabindex="0">
       <div>
-        <h3>Logout</h3>
-        <p class="muted">অ্যাকাউন্ট থেকে বের হয়ে যান</p>
+        <h3 id="logoutMenuTitle">Logout</h3>
+        <p class="muted" id="logoutMenuSubtitle">অ্যাকাউন্ট থেকে বের হয়ে যান</p>
       </div>
       <div>›</div>
     </div>
@@ -593,15 +754,23 @@
   <main role="main">
     <section id="homePage" class="page active" aria-label="Home">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-        <h2 style="margin:0">Home</h2>
-        <div class="muted small">সকল ডোনার</div>
+        <h2 style="margin:0" id="homePageTitle">Home</h2>
+        <div class="muted small" id="homePageSubtitle">সকল ডোনার</div>
       </div>
       <div id="donorsGrid" class="grid" aria-live="polite"></div>
-      <div id="noData" class="muted" style="display:none;margin-top:20px">ডোনার লোড হচ্ছে...</div>
+      <div id="noData" class="muted" style="display:none;margin-top:20px"></div>
+      
+      <div id="donorsLoginPrompt" style="display:none; text-align:center; padding: 20px;">
+          <p style="font-size: 16px; color: var(--muted);" id="loginPromptText">ডোনার ডেটা দেখতে দয়া করে লগইন করুন।</p>
+          <button class="btn primary" onclick="openAuthModal('login')" id="loginPromptBtn">লগইন করুন</button>
+      </div>
+      <div id="donorsRefreshPrompt" style="display:none; text-align:center; padding: 20px;">
+          <button class="btn primary" onclick="refreshDonors()" id="refreshBtn">রিফ্রেশ করুন</button>
+      </div>
     </section>
     <section id="searchPage" class="page" aria-label="Search">
       <div class="search-input-group" style="margin-bottom:12px">
-        <input id="searchInput" placeholder="খুঁজুন....." />
+        <input id="searchInput" type="text" placeholder="খুঁজুন....." />
         <button id="clearSearch" aria-label="Clear search">×</button>
       </div>
       <div id="searchGrid" class="grid"></div>
@@ -609,48 +778,72 @@
     </section>
     <section id="addPage" class="page" aria-label="Add">
       <div class="add-center">
-        <div class="muted">নতুন ডোনার যোগ করতে নিচের প্লাস আইকনে চাপ দিন</div>
+        <div class="muted" id="addPagePrompt">নতুন ডোনার যোগ করতে নিচের প্লাস আইকনে চাপ দিন</div>
         <div id="addPlus" class="big-plus" aria-label="Add donor">＋</div>
-        <div class="muted small">নিজে রক্ত দান করুন এবং অন্যদের রক্ত দানে উৎসাহিত করুন</div>
+        <div class="muted small" id="addPageSubtitle">নিজে রক্ত দান করুন এবং অন্যদের রক্ত দানে উৎসাহিত করুন</div>
       </div>
     </section>
     <section id="profilePage" class="page" aria-label="Profile">
-      <h2>Profile</h2>
+      <h2 id="profilePageTitle">Profile</h2>
       <div style="margin-top:12px" id="profileInfo"></div>
-      <h3 style="margin-top:18px">Your Added Donors</h3>
+      <h3 style="margin-top:18px" id="myDonorsTitle">Your Added Donors</h3>
       <div id="myDonors" class="grid" style="margin-top:12px"></div>
       <div id="noMyDonors" class="muted" style="display:none;margin-top:12px">তুমি এখনও কোনো ডোনার যোগ করোনি।</div>
     </section>
     <section id="emergencyPage" class="page" aria-label="Emergency Posts">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-        <h2 style="margin:0">Emergency Posts</h2>
+        <h2 style="margin:0" id="emergencyPageTitle">Emergency Posts</h2>
+        <button class="btn primary small" onclick="openEmergencyPostModal()">+ New Post</button>
       </div>
       <div id="emergencyGrid" class="grid" aria-live="polite"></div>
       <div id="noEmergencyPosts" class="muted" style="display:none;margin-top:20px">কোনো ইমার্জেন্সি পোস্ট নেই।</div>
+      <div class="contact-card">
+        <div class="contact-header">
+          <h4 id="contactHeader">Contact Us</h4>
+        </div>
+        <div class="contact-grid">
+          <a href="https://www.facebook.com/ziusid" target="_blank" class="contact-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            <span>Follow Page</span>
+          </a>
+          <a href="https://www.facebook.com/groups/fenipolytechnicbondhumohol" target="_blank" class="contact-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span>Join Group</span>
+          </a>
+          <a href="mailto:your-ziu.info@gmail.com" class="contact-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <span>E-mail-Us</span>
+          </a>
+          <a href="https://wa.me/8801400491519" target="_blank" class="contact-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2h-2.82a2 2 0 0 1-1.74-1.23L10.43 15a1 1 0 0 1 .4-1.42l3.41-2.28a1 1 0 0 1 1.41.4l.26.42a1 1 0 0 0 1.25.29l1.62-.97a2 2 0 0 1 2.38.35L22 16.92zM12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"></path></svg>
+            <span>Contact-Us</span>
+          </a>
+        </div>
+      </div>
     </section>
   </main>
   <footer class="app-footer" role="navigation" aria-label="Footer">
-      <div id="navEmergency" class="nav-btn" title="Emergency">
-          <svg id="emergencyIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="feather feather-alert-triangle"><path d="M10.29 3.86L1.86 19.34C1.3 20.29 2 21.5 3.09 21.5h17.82c1.09 0 1.79-1.21 1.23-2.16L13.71 3.86c-.45-.78-1.57-.78-2.02 0zM12 9v4M12 17h.01"></path></svg>
-          <div class="small">Urgent</div>
-      </div>
+    <div id="navEmergency" class="nav-btn" title="Emergency">
+      <svg id="emergencyIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="feather feather-alert-triangle"><path d="M10.29 3.86L1.86 19.34C1.3 20.29 2 21.5 3.09 21.5h17.82c1.09 0 1.79-1.21 1.23-2.16L13.71 3.86c-.45-.78-1.57-.78-2.02 0zM12 9v4M12 17h.01"></path></svg>
+      <div class="small" id="navEmergencyText">Urgent</div>
+    </div>
     <div id="navSearch" class="nav-btn" title="Search">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-      <div class="small">Search</div>
+      <div class="small" id="navSearchText">Search</div>
     </div>
-      <div id="navHome" class="nav-btn active" title="Home">
+    <div id="navHome" class="nav-btn active" title="Home">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 10.5L12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10.5z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-      <div class="small">Home</div>
+      <div class="small" id="navHomeText">Home</div>
     </div>
     <div id="navAdd" class="nav-btn" title="Add">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-      <div class="small">Add</div>
+      <div class="small" id="navAddText">Add</div>
     </div>
     <div id="navProfile" class="nav-btn" title="Profile">
       <div id="profileIconContainer">
         <svg width="20" height="20" viewBox="0 0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
       </div>
-      <div class="small">Profile</div>
+      <div class="small" id="navProfileText">Profile</div>
     </div>
   </footer>
 </div>
@@ -659,26 +852,25 @@
     <div id="modalContent"></div>
   </div>
 </div>
-
 <div id="customCalendarModal" class="custom-calendar-modal" aria-hidden="true">
-    <div class="calendar-container">
-        <div class="calendar-header">
-            <button id="prevMonthBtn">‹</button>
-            <h4 id="calendarMonthYear">Blood Calendar - </h4>
-            <button id="nextMonthBtn">›</button>
-        </div>
-        <div class="calendar-grid" id="calendarGrid"></div>
-        <div style="display:flex;justify-content:flex-end;margin-top:12px;gap:8px">
-            <button class="btn ghost small" id="clearDateBtn">Clear Date</button>
-            <button class="btn ghost small" onclick="closeCalendarModal()">Cancel</button>
-        </div>
+  <div class="calendar-container">
+    <div class="calendar-header">
+      <button id="prevMonthBtn">‹</button>
+      <h4 id="calendarMonthYear">RESCUE Calendar - </h4>
+      <button id="nextMonthBtn">›</button>
     </div>
+    <div class="calendar-grid" id="calendarGrid"></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:12px;gap:8px">
+      <button class="btn ghost small" id="clearDateBtn">Clear Date</button>
+      <button class="btn ghost small" onclick="closeCalendarModal()">Cancel</button>
+    </div>
+  </div>
 </div>
-
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script>
+// Firebase Config and Initial Setup (Unchanged)
 const firebaseConfig = {
   apiKey: "AIzaSyDtFcTxfwB2tkfVx0MpnFZKpd7ibSqYudU",
   authDomain: "blood-bfa8c.firebaseapp.com",
@@ -690,6 +882,8 @@ const firebaseConfig = {
   databaseURL: "https://blood-bfa8c-default-rtdb.firebaseio.com"
 };
 firebase.initializeApp(firebaseConfig);
+
+// DOM Elements
 const loadingScreen = document.getElementById('loadingScreen');
 const app = document.getElementById('app');
 const menuBtn = document.getElementById('menuBtn');
@@ -708,7 +902,7 @@ const pages = {
   emergency: document.getElementById('emergencyPage')
 };
 const donorsGrid = document.getElementById('donorsGrid');
-const searchGrid = document.getElementById('searchGrid');
+const searchGrid = document.getElementById('searchPage');
 const myDonorsGrid = document.getElementById('myDonors');
 const emergencyGrid = document.getElementById('emergencyGrid');
 const noData = document.getElementById('noData');
@@ -725,11 +919,19 @@ const profileIconContainer = document.getElementById('profileIconContainer');
 const searchInput = document.getElementById('searchInput');
 const clearSearch = document.getElementById('clearSearch');
 const addPlus = document.getElementById('addPlus');
-const addPage = document.getElementById('addPage');
 const userBadge = document.getElementById('userBadge');
 const logoutReasonModal = document.getElementById('logoutReasonModal');
 const logoutReasonInput = document.getElementById('logoutReasonInput');
 const logoutReasonSubmit = document.getElementById('logoutReasonSubmit');
+const customCalendarModal = document.getElementById('customCalendarModal');
+const calendarMonthYear = document.getElementById('calendarMonthYear');
+const calendarGrid = document.getElementById('calendarGrid');
+const prevMonthBtn = document.getElementById('prevMonthBtn');
+const nextMonthBtn = document.getElementById('nextMonthBtn');
+const clearDateBtn = document.getElementById('clearDateBtn');
+const donorsLoginPrompt = document.getElementById('donorsLoginPrompt');
+const donorsRefreshPrompt = document.getElementById('donorsRefreshPrompt');
+
 let donors = {};
 let users = {};
 let allEmergencyPosts = {};
@@ -738,32 +940,221 @@ let donorsRef = firebase.database().ref('donors');
 let usersRef = firebase.database().ref('users');
 let emergencyRef = firebase.database().ref('emergencyPosts');
 let appRatingsRef = firebase.database().ref('appRatings');
-const customCalendarModal = document.getElementById('customCalendarModal');
-const calendarMonthYear = document.getElementById('calendarMonthYear');
-const calendarGrid = document.getElementById('calendarGrid');
-const prevMonthBtn = document.getElementById('prevMonthBtn');
-const nextMonthBtn = document.getElementById('nextMonthBtn');
-const clearDateBtn = document.getElementById('clearDateBtn');
+
 let activeDateInput = null;
 let currentCalendarDate = new Date();
 
+// NEW: Theme and Language Handlers
+const themeChangeBtn = document.getElementById('themeChangeBtn');
+const languageChangeBtn = document.getElementById('languageChangeBtn');
+const currentThemeSpan = document.getElementById('currentTheme');
+const currentLangSpan = document.getElementById('currentLang');
+let currentTheme = localStorage.getItem('theme') || 'dark'; // Default to dark
+let currentLang = localStorage.getItem('lang') || 'bn'; // Default to Bengali
+
+// Language translation object (unchanged)
+const translations = {
+    bn: {
+        brandSubtitle: 'রক্তের সহায়তা',
+        navEmergencyText: 'জরুরী',
+        navSearchText: 'খুঁজুন',
+        navHomeText: 'হোম',
+        navAddText: 'যোগ করুন',
+        navProfileText: 'প্রোফাইল',
+        aboutMenuTitle: 'আমাদের কথা',
+        aboutMenuSubtitle: 'অ্যাপের কাজ ও উদ্দেশ্য',
+        guidelinesMenuTitle: 'নিয়মাবলী',
+        guidelinesMenuSubtitle: 'ডোনারের সাথে আচরণ',
+        themeMenuTitle: 'থিম পরিবর্তন',
+        themeMenuSubtitle: 'Dark / Light Mode',
+        languageMenuTitle: 'ভাষা পরিবর্তন',
+        languageMenuSubtitle: 'বাংলা / English',
+        logoutMenuTitle: 'লগআউট',
+        logoutMenuSubtitle: 'অ্যাকাউন্ট থেকে বের হয়ে যান',
+        logoutModalTitle: 'লগআউট',
+        logoutModalSubtitle: 'কেনো লগআউট করতে চাচ্ছেন? (ঐচ্ছিক)',
+        logoutCancelBtn: 'বাতিল',
+        logoutReasonPlaceholder: 'আপনার কারণ লিখুন...',
+        logoutBtnText: 'লগআউট',
+        homePageTitle: 'হোম',
+        homePageSubtitle: 'সকল ডোনার',
+        searchPlaceholder: 'খুঁজুন.....',
+        noSearchResult: 'রিফ্রেশ করুন',
+        addPagePrompt: 'নতুন ডোনার যোগ করতে নিচের প্লাস আইকনে চাপ দিন',
+        addPageSubtitle: 'নিজে রক্ত দান করুন এবং অন্যদের রক্ত দানে উৎসাহিত করুন',
+        profilePageTitle: 'প্রোফাইল',
+        myDonorsTitle: 'আপনার যুক্ত করা ডোনার',
+        noMyDonors: 'তুমি এখনও কোনো ডোনার যোগ করোনি।',
+        emergencyPageTitle: 'জরুরী পোস্ট',
+        noEmergencyPosts: 'কোনো ইমার্জেন্সি পোস্ট নেই।',
+        loginPromptText: 'ডোনার ডেটা দেখতে দয়া করে লগইন করুন।',
+        loginPromptBtn: 'লগইন করুন',
+        refreshBtn: 'রিফ্রেশ করুন',
+        contactHeader: 'যোগাযোগ',
+        eligibleNow: 'Eligible Now',
+        daysLeft: 'দিন বাকি',
+        call: 'কল করুন',
+        callLocked: 'কল লকড-দেখুন কেনো?',
+        noPhone: 'নম্বর নেই',
+        lastDonate: 'শেষ দান',
+        edit: 'এডিট',
+        delete: 'মুছুন',
+    },
+    en: {
+        brandSubtitle: 'Blood Assistance',
+        navEmergencyText: 'Urgent',
+        navSearchText: 'Search',
+        navHomeText: 'Home',
+        navAddText: 'Add',
+        navProfileText: 'Profile',
+        aboutMenuTitle: 'About Us',
+        aboutMenuSubtitle: 'App functions and goals',
+        guidelinesMenuTitle: 'Guidelines',
+        guidelinesMenuSubtitle: 'Donor etiquette',
+        themeMenuTitle: 'Change Theme',
+        themeMenuSubtitle: 'Dark / Light Mode',
+        languageMenuTitle: 'Change Language',
+        languageMenuSubtitle: 'বাংলা / English',
+        logoutMenuTitle: 'Logout',
+        logoutMenuSubtitle: 'Log out from the account',
+        logoutModalTitle: 'Logout',
+        logoutModalSubtitle: 'Why are you logging out? (Optional)',
+        logoutCancelBtn: 'Cancel',
+        logoutReasonPlaceholder: 'Enter your reason...',
+        logoutBtnText: 'Logout',
+        homePageTitle: 'Home',
+        homePageSubtitle: 'All Donors',
+        searchPlaceholder: 'Search.....',
+        noSearchResult: 'Please Refresh.',
+        addPagePrompt: 'Tap the plus icon below to add a new donor',
+        addPageSubtitle: 'Donate yourself and encourage others',
+        profilePageTitle: 'Profile',
+        myDonorsTitle: 'Your Added Donors',
+        noMyDonors: 'You haven\'t added any donors yet.',
+        emergencyPageTitle: 'Emergency Posts',
+        noEmergencyPosts: 'No emergency posts found.',
+        loginPromptText: 'Please log in to view donor data.',
+        loginPromptBtn: 'Log In',
+        refreshBtn: 'Refresh',
+        contactHeader: 'Contact Us',
+        eligibleNow: 'Eligible Now',
+        daysLeft: 'Days Left',
+        call: 'Call',
+        callLocked: 'Call Locked-see way?',
+        noPhone: 'No Phone',
+        lastDonate: 'Last Donate',
+        edit: 'Edit',
+        delete: 'Delete',
+    }
+};
+
+function setLanguage(lang) {
+    currentLang = lang;
+    localStorage.setItem('lang', lang);
+    const t = translations[lang];
+    
+    // Header/Footer Navigation
+    document.getElementById('brandSubtitle').textContent = t.brandSubtitle;
+    document.getElementById('navEmergencyText').textContent = t.navEmergencyText;
+    document.getElementById('navSearchText').textContent = t.navSearchText;
+    document.getElementById('navHomeText').textContent = t.navHomeText;
+    document.getElementById('navAddText').textContent = t.navAddText;
+    document.getElementById('navProfileText').textContent = t.navProfileText;
+    
+    // Menu
+    document.getElementById('aboutMenuTitle').textContent = t.aboutMenuTitle;
+    document.getElementById('aboutMenuSubtitle').textContent = t.aboutMenuSubtitle;
+    document.getElementById('guidelinesMenuTitle').textContent = t.guidelinesMenuTitle;
+    document.getElementById('guidelinesMenuSubtitle').textContent = t.guidelinesMenuSubtitle;
+    document.getElementById('themeMenuTitle').textContent = t.themeMenuTitle;
+    document.getElementById('themeMenuSubtitle').textContent = t.themeMenuSubtitle;
+    document.getElementById('languageMenuTitle').textContent = t.languageMenuTitle;
+    document.getElementById('languageMenuSubtitle').textContent = t.languageMenuSubtitle;
+    document.getElementById('currentLang').textContent = lang === 'bn' ? 'বাংলা' : 'English';
+    document.getElementById('logoutMenuTitle').textContent = t.logoutMenuTitle;
+    document.getElementById('logoutMenuSubtitle').textContent = t.logoutMenuSubtitle;
+    
+    // Pages
+    document.getElementById('homePageTitle').textContent = t.homePageTitle;
+    document.getElementById('homePageSubtitle').textContent = t.homePageSubtitle;
+    document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+    document.getElementById('noSearch').textContent = t.noSearchResult;
+    document.getElementById('addPagePrompt').textContent = t.addPagePrompt;
+    document.getElementById('addPageSubtitle').textContent = t.addPageSubtitle;
+    document.getElementById('profilePageTitle').textContent = t.profilePageTitle;
+    document.getElementById('myDonorsTitle').textContent = t.myDonorsTitle;
+    document.getElementById('noMyDonors').textContent = t.noMyDonors;
+    document.getElementById('emergencyPageTitle').textContent = t.emergencyPageTitle;
+    document.getElementById('noEmergencyPosts').textContent = t.noEmergencyPosts;
+    document.getElementById('loginPromptText').textContent = t.loginPromptText;
+    document.getElementById('loginPromptBtn').textContent = t.loginPromptBtn;
+    document.getElementById('refreshBtn').textContent = t.refreshBtn;
+    document.getElementById('contactHeader').textContent = t.contactHeader;
+
+    // Logout Modal
+    document.getElementById('logoutModalTitle').textContent = t.logoutModalTitle;
+    document.getElementById('logoutModalSubtitle').textContent = t.logoutModalSubtitle;
+    document.getElementById('logoutReasonInput').placeholder = t.logoutReasonPlaceholder;
+    document.getElementById('logoutCancelBtn').textContent = t.logoutCancelBtn;
+    document.getElementById('logoutReasonSubmit').textContent = t.logoutBtnText;
+
+    // Re-render dynamic content (donor cards, etc.)
+    renderAll();
+}
+
+function setAppTheme(theme) {
+    currentTheme = theme;
+    localStorage.setItem('theme', theme);
+    document.body.classList.remove('dark-mode', 'light-mode');
+    document.body.classList.add(theme + '-mode');
+    currentThemeSpan.textContent = theme === 'dark' ? 'Dark' : 'Light';
+}
+
+// Initial setup
+setAppTheme(currentTheme);
+setLanguage(currentLang);
+
+// Menu Handlers
+themeChangeBtn.addEventListener('click', () => {
+    closeMenuFunc();
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    setAppTheme(newTheme);
+});
+
+languageChangeBtn.addEventListener('click', () => {
+    closeMenuFunc();
+    const newLang = currentLang === 'bn' ? 'en' : 'bn';
+    setLanguage(newLang);
+});
+
 function fmtDate(d){ const dt = new Date(d); if(isNaN(dt)) return "-"; return dt.toLocaleDateString(); }
-function daysBetween(a,b){ return Math.ceil((b - a)/(1000*60*60*24)); }
+function daysBetween(a,b){ return Math.ceil((a - b)/(1000*60*60*24)); } 
 function uidInitials(name){ if(!name) return "?"; return name.trim().split(" ").map(s=>s[0]?.toUpperCase()).slice(0,2).join(""); }
 function escapeHtml(unsafe) {
   if (unsafe === undefined || unsafe === null) return '';
   return String(unsafe)
-    .replace(/&/g, "&")
-    .replace(/</g, "<")
-    .replace(/>/g, ">")
-    .replace(/"/g, """)
-    .replace(/'/g, "'");
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
 }
-function formatInputDate(iso){ if(!iso) return ''; const d=new Date(iso); const y=d.getFullYear(); const m=String(d.getMonth()+1).padStart(2,'0'); const day=String(d.getDate()).padStart(2,'0'); return `${y}-${m}-${day}`; }
+function formatInputDate(iso){ if(!iso) return ''; const d = new Date(iso); const y = d.getFullYear(); const m = String(d.getMonth()+1).padStart(2,'0'); const day = String(d.getDate()).padStart(2,'0'); return `${y}-${m}-${day}`; }
 function renderStars(rating){
   let stars = '';
+  const roundedRating = Math.round(rating * 2) / 2; // Round to nearest 0.5
   for(let i=1; i<=5; i++){
-    stars += `<span class="rating-star" style="color: ${i <= rating ? '#f5b041' : 'var(--muted)'}">★</span>`;
+    const color = i <= roundedRating ? '#f5b041' : (i - 0.5 === roundedRating ? 'linear-gradient(to right, #f5b041 50%, var(--muted) 50%)' : 'var(--muted)');
+    
+    if (i - 0.5 === roundedRating) {
+        // Half star placeholder. A real implementation would use a better icon/method.
+        stars += `<span class="rating-star" style="color: #f5b041; position:relative;">
+                    ★
+                    <span style="position:absolute; left:0; overflow:hidden; width:50%; color:var(--muted);">★</span>
+                  </span>`;
+    } else {
+        stars += `<span class="rating-star" style="color: ${i <= roundedRating ? '#f5b041' : 'var(--muted)'}">★</span>`;
+    }
   }
   return stars;
 }
@@ -852,7 +1243,7 @@ firebase.auth().onAuthStateChanged(user => {
         openAppRatingModal();
         userRef.update({ 
           loginCount: loginCount + 1,
-          showRatingAfter: now + 7 * 24 * 60 * 60 * 1000 // ৭ দিন পর
+          showRatingAfter: now + 7 * 24 * 60 * 60 * 1000 
         });
       } else if (!appRated && loginCount < 3) {
         userRef.update({ loginCount: loginCount + 1 });
@@ -865,7 +1256,7 @@ firebase.auth().onAuthStateChanged(user => {
     logoutBtn.style.display = 'none';
     profileIconContainer.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
   }
-  renderAll();
+  loadAndRenderDonors();
 });
 donorsRef.on('value', snapshot => {
   donors = snapshot.val() || {};
@@ -924,10 +1315,8 @@ emergencyRef.on('value', snapshot => {
   }
   if (hasActivePosts) {
       navEmergency.classList.add('has-emergency');
-      emergencyIcon.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="feather feather-alert-triangle"><path d="M10.29 3.86L1.86 19.34C1.3 20.29 2 21.5 3.09 21.5h17.82c1.09 0 1.79-1.21 1.23-2.16L13.71 3.86c-.45-.78-1.57-.78-2.02 0zM12 9v4M12 17h.01"></path></svg>`;
   } else {
       navEmergency.classList.remove('has-emergency');
-      emergencyIcon.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="feather feather-alert-triangle"><path d="M10.29 3.86L1.86 19.34C1.3 20.29 2 21.5 3.09 21.5h17.82c1.09 0 1.79-1.21 1.23-2.16L13.71 3.86c-.45-.78-1.57-.78-2.02 0zM12 9v4M12 17h.01"></path></svg>`;
   }
   renderAll();
 });
@@ -1058,16 +1447,26 @@ function openRatingModal(donorId){
     </div>
     <div style="margin-top:16px;">
       <label class="muted small">Your feedback (optional)</label>
-      <textarea id="ratingComment" rows="3" style="width:100%;border-radius:8px;padding:8px;border:1px solid var(--glass-border);background:transparent;color:var(--white)"></textarea>
+      <textarea id="ratingComment" rows="3" style="width:100%;border-radius:8px;padding:8px;border:1px solid var(--glass-border);background:var(--bg);color:var(--text-color)"></textarea>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
-      ${d.phone ? `<a href="tel:${encodeURIComponent(d.phone)}" class="btn ghost" style="text-decoration:none;display:flex;align-items:center;gap:8px">Call Donor</a>` : ''}
+
       <div style="display:flex;gap:8px;margin-left:auto">
         <button class="btn ghost" onclick="closeModal()">Cancel</button>
         <button class="btn primary" id="submitRatingBtn">Submit Rating</button>
       </div>
     </div>
   `);
+  // Apply theme-specific styles to the textarea in the modal dynamically
+  const ratingCommentTextarea = document.getElementById('ratingComment');
+  if (currentTheme === 'light') {
+    ratingCommentTextarea.style.background = '#f8fafc';
+    ratingCommentTextarea.style.border = '1px solid rgba(0,0,0,0.15)';
+  } else {
+    ratingCommentTextarea.style.background = 'var(--bg)';
+    ratingCommentTextarea.style.border = '1px solid var(--glass-border)';
+  }
+
   const starsContainer = document.getElementById('ratingStars');
   let selectedRating = 0;
   starsContainer.addEventListener('mouseover', (e) => {
@@ -1145,7 +1544,7 @@ function openDonorDetailsModal(donorId) {
       <div>
         <div class="blood-group">${escapeHtml(d.blood || 'N/A')}</div>
         <div class="meta">${escapeHtml(d.location || '')}</div>
-        <div class="muted small">Last Donate : ${d.lastDonateDate ? fmtDate(d.lastDonateDate) : 'N/A'}</div>
+        <div class="muted small">${translations[currentLang].lastDonate} : ${d.lastDonateDate ? fmtDate(d.lastDonateDate) : 'N/A'}</div>
       </div>
     </div>
     <div style="margin-top:12px">
@@ -1154,7 +1553,7 @@ function openDonorDetailsModal(donorId) {
     </div>
     <div style="margin-top:16px">
       <h4 style="margin:0">Reviews</h4>
-      <div style="margin-top:8px">${reviewsHtml || '<div class="muted">কোনো রিভিউ নেই।</div>'}</div>
+      <div style="margin-top:8px; max-height: 200px; overflow-y: auto; padding-right: 5px;">${reviewsHtml || '<div class="muted">কোনো রিভিউ নেই।</div>'}</div>
     </div>
     <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
       <button class="btn ghost" onclick="closeModal()">Close</button>
@@ -1171,44 +1570,70 @@ function renderAll(){
 }
 function renderDonorsGrid(){
     donorsGrid.innerHTML = '';
-    const latestEmergencyPost = Object.values(allEmergencyPosts).sort((a,b)=>b.timestamp - a.timestamp)[0];
-    if (latestEmergencyPost) {
-        const postEl = document.createElement('div');
-        postEl.className = 'emergency-card';
-        postEl.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h3 style="margin: 0; color: white;">🚨 জরুরি রক্তের প্রয়োজন!</h3>
-                <div class="blood-group-large">${latestEmergencyPost.blood}</div>
-            </div>
-            <p style="margin: 0; font-size: 16px;">
-                <span style="font-weight: 600;">রোগী:</span> ${escapeHtml(latestEmergencyPost.patientName)}<br>
-                <span style="font-weight: 600;">বিস্তারিত:</span> ${escapeHtml(latestEmergencyPost.details)}
-            </p>
-            <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center;">
-                <a href="tel:${encodeURIComponent(latestEmergencyPost.phone)}" class="btn ghost" style="color: white; border-color: rgba(255,255,255,0.4);">যোগাযোগ করুন</a>
-                <div style="font-size: 12px; opacity: 0.7;">পোস্ট করেছেন: ${users[latestEmergencyPost.user] ? users[latestEmergencyPost.user].name : 'Unknown User'}</div>
-            </div>
-        `;
-        donorsGrid.appendChild(postEl);
-    }
-    const arr = Object.values(donors || {}).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-    if (arr.length === 0 && !latestEmergencyPost) {
-        noData.style.display = 'block';
-    } else {
+    
+    // Check user login and data existence
+    if (!currentUser) {
+        donorsLoginPrompt.style.display = 'block';
+        donorsRefreshPrompt.style.display = 'none';
         noData.style.display = 'none';
+        return;
+    } else {
+        donorsLoginPrompt.style.display = 'none';
+        
+        const arr = Object.values(donors || {}).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        
+        if (arr.length === 0) {
+            donorsRefreshPrompt.style.display = 'block';
+            noData.textContent = translations[currentLang].noSearchResult;
+            noData.style.display = 'block';
+        } else {
+            donorsRefreshPrompt.style.display = 'none';
+            noData.style.display = 'none';
+            
+            // Render the latest emergency post at the top
+            const latestEmergencyPost = Object.values(allEmergencyPosts).sort((a,b)=>b.timestamp - a.timestamp)[0];
+            if (latestEmergencyPost) {
+                const postEl = document.createElement('div');
+                postEl.className = 'emergency-card';
+                postEl.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <h3 style="margin: 0; color: white;">🚨 জরুরি রক্তের প্রয়োজন!</h3>
+                        <div class="blood-group-large">${latestEmergencyPost.blood}</div>
+                    </div>
+                    <p style="margin: 0; font-size: 16px;">
+                        <span style="font-weight: 600;">রোগী:</span> ${escapeHtml(latestEmergencyPost.patientName)}<br>
+                        <span style="font-weight: 600;">বিস্তারিত:</span> ${escapeHtml(latestEmergencyPost.details)}
+                    </p>
+                    <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center;">
+                        <a href="tel:${encodeURIComponent(latestEmergencyPost.phone)}" class="btn ghost" style="color: white; border-color: rgba(255,255,255,0.4);">যোগাযোগ করুন</a>
+                        <div style="font-size: 12px; opacity: 0.7;">পোস্ট করেছেন: ${users[latestEmergencyPost.user] ? users[latestEmergencyPost.user].name : 'Unknown User'}</div>
+                    </div>
+                `;
+                donorsGrid.appendChild(postEl);
+            }
+            
+            arr.forEach(d => donorsGrid.appendChild(renderCard(d)));
+        }
     }
-    arr.forEach(d => donorsGrid.appendChild(renderCard(d)));
 }
 function renderSearchGrid(){
-  searchGrid.innerHTML = '';
   const q = (searchInput && searchInput.value || '').trim().toLowerCase();
+  searchGrid.querySelector('.grid').innerHTML = ''; // Clear the grid for search results
+  
+  // Only proceed if user is logged in
+  if (!currentUser) {
+      // Prompt will be visible from the main page when not logged in. No need to show another prompt here.
+      return; 
+  }
+  
   const arr = Object.values(donors || {}).sort((a,b)=> (b.createdAt||0) - (a.createdAt||0));
   const filtered = arr.filter(d=>{
     if(!q) return true;
     return (d.name||'').toLowerCase().includes(q) || (d.location||'').toLowerCase().includes(q) || (d.blood||'').toLowerCase().includes(q) || (d.phone||'').toLowerCase().includes(q);
   });
+  
   if(filtered.length===0) noSearch.style.display='block'; else noSearch.style.display='none';
-  filtered.forEach(d => searchGrid.appendChild(renderCard(d)));
+  filtered.forEach(d => searchGrid.querySelector('.grid').appendChild(renderCard(d)));
 }
 function renderMyDonors(){
   myDonorsGrid.innerHTML = '';
@@ -1242,8 +1667,8 @@ function renderEmergencyPosts() {
               </div>
               ${isOwner ? `
               <div style="display:flex; gap:8px; margin-top:12px">
-                <button class="btn primary small" onclick="openEmergencyPostModal('${postId}')">Edit</button>
-                <button class="btn ghost small" onclick="deleteEmergencyPost('${postId}')">Delete</button>
+                <button class="btn primary small" onclick="openEmergencyPostModal('${postId}')">${translations[currentLang].edit}</button>
+                <button class="btn ghost small" onclick="deleteEmergencyPost('${postId}')">${translations[currentLang].delete}</button>
               </div>
               ` : ''}
             `;
@@ -1260,8 +1685,8 @@ function renderProfile(){
   const name = currentUser.displayName || currentUser.email || 'User';
   const userEmergencyPosts = Object.entries(allEmergencyPosts).filter(([, post]) => post.user === currentUser.uid);
   const emergencyPostSection = userEmergencyPosts.length > 0 
-    ? `<div class="emergency-profile-card">
-         <h4 style="margin:0;">🚨 আপনার ইমার্জেন্সি পোস্ট (${userEmergencyPosts.length})</h4>
+    ? `<div class="emergency-profile-card" style="padding:12px; border: 1px solid var(--glass-border); border-radius:12px; background: rgba(225,29,72,0.1);">
+         <h4 style="margin:0; color: var(--accent);">🚨 আপনার ইমার্জেন্সি পোস্ট (${userEmergencyPosts.length})</h4>
          <p class="muted small" style="margin-top:4px;">আপনার পোস্ট দেখতে Emergency ট্যাবে যান।</p>
          <div style="margin-top:8px; display:flex; gap:8px;">
            <button class="btn primary small" onclick="setActivePage('emergency')">View Posts</button>
@@ -1269,8 +1694,8 @@ function renderProfile(){
        </div>`
     : `<button class="btn emergency" style="width:100%;" onclick="openEmergencyPostModal()">🚨 ইমার্জেন্সি পোস্ট করুন</button>`;
   container.innerHTML = `
-    <div style="display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;border:1px solid var(--glass-border);background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)">
-      <div style="width:60px;height:60px;border-radius:12px;background:linear-gradient(180deg,#0b1220,#09101a);display:flex;align-items:center;justify-content:center;font-weight:700">${uidInitials(name)}</div>
+    <div style="display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;border:1px solid var(--glass-border);background:var(--card); box-shadow: var(--shadow);">
+      <div style="width:60px;height:60px;border-radius:12px;background:var(--accent);color:var(--white);display:flex;align-items:center;justify-content:center;font-weight:700">${uidInitials(name)}</div>
       <div>
         <h3 style="margin:0">${escapeHtml(name)}</h3>
         <div class="muted small">${escapeHtml(currentUser.email||'')}</div>
@@ -1281,81 +1706,136 @@ function renderProfile(){
   `;
 }
 function renderCard(d, showCall=false, showEdit=false){
-  const el = document.createElement('div');
-  el.className = 'card clickable';
-  el.onclick = () => openDonorDetailsModal(d.id);
-  const lastDate = d.lastDonateDate ? new Date(d.lastDonateDate) : null;
-  const nextEligible = lastDate ? new Date(lastDate.getTime() + 1000*60*60*24*120) : null;
-  const now = new Date();
-  const isEligible = !nextEligible || nextEligible <= now;
-  const daysLeft = nextEligible ? daysBetween(now, nextEligible) : null;
-  const { avg, count } = calculateAverageRating(d);
-  el.innerHTML = `
-    <div class="avatar">${uidInitials(d.name)}</div>
-    <div class="card-body">
-      <div class="name-row">
-        <h4 style="margin:0">${escapeHtml(d.name || 'Unknown')}</h4>
-        <div style="display:flex;gap:8px;align-items:center">
-          <div class="tag ${isEligible ? 'eligible' : 'not-eligible'}">
-            ${isEligible ? 'Eligible Now' : 'Not Eligible'}
-          </div>
-        </div>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
-        <div class="meta">${escapeHtml(d.location || '')}</div>
-        <div class="ratings">${renderStars(avg)} <span class="muted small">${avg}/5</span> (${count})</div>
-      </div>
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:12px">
-        <div>
-          <div class="blood-group">${escapeHtml(d.blood || 'N/A')}</div>
-          <div class="muted small">Last Donate : ${d.lastDonateDate ? fmtDate(d.lastDonateDate) : 'N/A'}</div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
-          <a href="tel:${encodeURIComponent(d.phone||'')}" title="Call" class="btn ghost" style="display:inline-flex;align-items:center;gap:8px">
-            ${d.phone ? 'Call' : 'No Phone'}
-          </a>
-          ${showEdit && currentUser && d.owner===currentUser.uid 
-            ? `<div style="display:flex;gap:8px">
-                 <button class="btn ghost small" onclick="event.stopPropagation(); openEditDonor('${d.id}')">Edit</button>
-                 <button class="btn ghost small" onclick="event.stopPropagation(); deleteDonor('${d.id}')">Delete</button>
-               </div>` 
-            : ''}
-        </div>
-      </div>
-    </div>
-  `;
-  return el;
-}
-addPage.addEventListener('click', (e) => {
-    if (e.target.id === 'addPage' || e.target.closest('#addPlus') === null) {
-        if (!currentUser) {
-            openAuthModal('login');
-            return;
-        }
-        openAddDonorForm();
+    const t = translations[currentLang];
+    const el = document.createElement('div');
+    el.className = 'card clickable';
+    el.onclick = () => openDonorDetailsModal(d.id);
+
+    const lastDate = d.lastDonateDate ? new Date(d.lastDonateDate) : null;
+    const nextEligible = lastDate ? new Date(lastDate.getTime() + 1000 * 60 * 60 * 24 * 120) : null; // 120 days = 4 months
+    const now = new Date();
+    const isEligible = !nextEligible || nextEligible <= now;
+    
+    let daysRemaining = 0;
+    if (nextEligible && nextEligible > now) {
+        daysRemaining = daysBetween(nextEligible, now);
     }
-});
-addPlus.addEventListener('click', () => {
-    if (!currentUser) {
-        openAuthModal('login');
+    
+    const { avg, count } = calculateAverageRating(d);
+
+    let callButtonHTML = '';
+    
+    if (d.phone) {
+        if (isEligible) {
+            // Eligible - show Call button
+            callButtonHTML = `
+                <a href="tel:${encodeURIComponent(d.phone)}" title="Call" class="btn ghost" style="display:inline-flex;align-items:center;gap:8px">
+                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2h-2.82a2 2 0 0 1-1.74-1.23L10.43 15a1 1 0 0 1 .4-1.42l3.41-2.28a1 1 0 0 1 1.41.4l.26.42a1 1 0 0 0 1.25.29l1.62-.97a2 2 0 0 1 2.38.35L22 16.92z"></path></svg>
+                    ${t.call}
+                </a>
+            `;
+        } else {
+            // Not Eligible - show Locked button
+            callButtonHTML = `
+                <button title="Not Eligible" class="btn locked" 
+                    onclick="event.stopPropagation(); showCountdownModal('${escapeHtml(d.name)}', ${daysRemaining})">
+                    <span style="font-size:14px;">🔒</span> 
+                    ${t.callLocked}
+                </button>
+            `;
+        }
+    } else {
+        callButtonHTML = `<div class="btn locked" style="cursor: default; opacity: 1;">${t.noPhone}</div>`;
+    }
+
+    el.innerHTML = `
+        <div class="avatar">${uidInitials(d.name)}</div>
+        <div class="card-body">
+            <div class="name-row">
+                <h4 style="margin:0">${escapeHtml(d.name || 'Unknown')}</h4>
+                <div style="display:flex;gap:8px;align-items:center">
+                    <div class="tag ${isEligible ? 'eligible' : 'not-eligible'}">
+                        ${isEligible ? t.eligibleNow : daysRemaining > 0 ? `${daysRemaining} ${t.daysLeft}` : 'Not Eligible'}
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+                <div class="meta">${escapeHtml(d.location || '')}</div>
+                <div class="ratings">${renderStars(avg)} <span class="muted small">${avg}/5</span> (${count})</div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:12px">
+                <div>
+                    <div class="blood-group">${escapeHtml(d.blood || 'N/A')}</div>
+                    <div class="muted small">${t.lastDonate} : ${d.lastDonateDate ? fmtDate(d.lastDonateDate) : 'N/A'}</div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+                    ${callButtonHTML}
+                    ${showEdit && currentUser && d.owner===currentUser.uid 
+                        ? `<div style="display:flex;gap:8px">
+                             <button class="btn primary small" onclick="event.stopPropagation(); openEditDonor('${d.id}')">${t.edit}</button>
+                             <button class="btn ghost small" onclick="event.stopPropagation(); deleteDonor('${d.id}')">${t.delete}</button>
+                           </div>` 
+                        : ''}
+                </div>
+            </div>
+        </div>
+    `;
+    return el;
+}
+function showCountdownModal(name, daysRemaining) {
+    if (daysRemaining <= 0) {
+        openModal(`
+            <div class="auth-form-container">
+                <h3>কল অপশন লকড 🔒</h3>
+                <p class="muted" style="text-align: center;">এই ডোনার বর্তমানে রক্তদানের জন্য যোগ্য নন। তার শেষ রক্তদানের তারিখ আপডেট করা নেই বা অন্য কোনো কারণে তিনি অনুপযোগী।</p>
+                <div style="display:flex;justify-content:center;margin-top:12px;">
+                    <button class="btn primary" onclick="closeModal()">Got It</button>
+                </div>
+            </div>
+        `);
         return;
     }
-    // Remove the class first to allow the animation to re-run on subsequent clicks
-    addPlus.classList.remove('spin-animation');
 
-    // A small delay to ensure the class is removed before adding it again
-    setTimeout(() => {
-        addPlus.classList.add('spin-animation');
-    }, 10);
+    openModal(`
+        <div class="auth-form-container" style="text-align: center; max-width: 320px;">
+            <h3>কল অপশন লকড 🔒</h3>
+            <p class="muted">ডোনার **${escapeHtml(name)}** রক্তদানের জন্য প্রস্তুত নন।</p>
+            <div style="font-size: 48px; font-weight: 800; color: var(--danger); margin: 20px 0;">
+                ${daysRemaining}
+            </div>
+            <p style="font-size: 18px; margin-top: -10px; font-weight: 600;">
+                দিন পর তিনি **Eligible** হবেন।
+            </p>
+            <p class="small muted">রক্তদানের নিরাপত্তা নিশ্চিত করতে কমপক্ষে ১২০ দিন বিরতি আবশ্যক।</p>
+            <div style="display:flex;justify-content:center;margin-top:12px;">
+                <button class="btn primary" onclick="closeModal()">বন্ধ করুন</button>
+            </div>
+        </div>
+    `);
+}
+window.showCountdownModal = showCountdownModal; 
 
-    // When the animation is over, remove the class to reset it
-    addPlus.addEventListener('animationend', () => {
-        addPlus.classList.remove('spin-animation');
-    }, { once: true });
+function addPasswordToggle(inputId, toggleId) {
+    const passwordInput = document.getElementById(inputId);
+    const toggleButton = document.getElementById(toggleId);
 
-    // Open the add donor form
-    openAddDonorForm();
-});
+    if (passwordInput && toggleButton) {
+        toggleButton.addEventListener('click', function() {
+            // ইনপুটের টাইপ পরিবর্তন করা
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            // আইকনের ভিজ্যুয়াল পরিবর্তন করা
+            if (type === 'text') {
+                toggleButton.innerHTML = '🙈'; // চোখ খোলা (দেখা যাচ্ছে)
+            } else {
+                toggleButton.innerHTML = '👁️'; // চোখ বন্ধ (হাইড)
+            }
+        });
+    }
+}
+
+
 function openAuthModal(tab='register'){
   openModal(`
     <div id="authFormContent"></div>
@@ -1363,6 +1843,7 @@ function openAuthModal(tab='register'){
   `);
   showAuthTab(tab);
 }
+
 function showAuthTab(tab){
   const c = document.getElementById('authFormContent');
   if(tab==='register'){
@@ -1372,13 +1853,21 @@ function showAuthTab(tab){
         <p class="muted" style="text-align: center;">অ্যাকাউন্ট তৈরি করুন, নিজের ডোনেট করুন অন্যকে উৎসাহিত করুন</p>
         <div class="input-group"><label>Name</label><input id="regName" type="text" placeholder="তোমার নাম" /></div>
         <div class="input-group"><label>Email</label><input id="regEmail" type="email" placeholder="example@mail.com" /></div>
-        <div class="input-group"><label>Password</label><input id="regPass" type="password" placeholder="password" /></div>
-        <div style="display:flex;align-items:center;gap:8px;margin-top:8px"><input id="tncCheckbox" type="checkbox"/><label class="muted small">I agree to <a href="#" id="openTnC" class="link">terms & conditions</a></label></div>
+        
+        <div class="input-group">
+            <label>Password</label>
+            <div class="password-input-wrapper">
+                <input id="regPass" type="password" placeholder="password" />
+                <button type="button" id="regToggle" class="toggle-password" aria-label="Toggle password visibility">👁️</button>
+            </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px"><input id="tncCheckbox" type="checkbox" style="width: auto;"/>
+        <label for="tncCheckbox" class="muted small">I agree to <a href="#" id="openTnC" class="link" style="color: var(--accent); text-decoration: none;">terms & conditions</a></label></div>
         <div class="btn-group">
           <button class="btn primary" id="regBtn">Register</button>
         </div>
-        <div class="text-link">
-          <button class="btn ghost" onclick="showAuthTab('login')">Have A Account? Login Now</button>
+        <div class="text-link" style="text-align: center; margin-top: 10px;">
+          <button class="btn ghost" style="width: 100%;" onclick="showAuthTab('login')">Have A Account? Login Now</button>
         </div>
       </div>`;
     document.getElementById('openTnC').addEventListener('click', (e)=>{ e.preventDefault(); openModal(`<h3>Terms & Conditions</h3><div class="muted">📜 Terms & Conditions (T&C) – Blood App  
@@ -1397,6 +1886,10 @@ function showAuthTab(tab){
 <div>7. **Modification of Terms** - প্রয়োজন অনুযায়ী শর্তাবলী পরিবর্তন করা হতে পারে।  
    - ব্যবহারকারীরা নিয়মিতভাবে আপডেট চেক করবেন।  </div>
 <div>✅ "Agree" বাটনে ক্লিক করার মাধ্যমে আপনি উপরোক্ত সব শর্তাবলী মেনে নিচ্ছেন।</div><div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn ghost" onclick="closeModal()">Close</button></div>`); });
+    
+    // নতুন টগল ফাংশন কল করা
+    addPasswordToggle('regPass', 'regToggle'); 
+    
     setTimeout(()=> document.getElementById('regBtn').onclick = async ()=> {
       const name = document.getElementById('regName').value.trim();
       const email = document.getElementById('regEmail').value.trim();
@@ -1412,14 +1905,25 @@ function showAuthTab(tab){
         <h3>Login</h3>
         <p class="muted" style="text-align: center;">আমরা জানতাম আপনি খুব শীগ্রই ফিরে আসবেন ,অ্যাকাউন্টে প্রবেশ করুন</p>
         <div class="input-group"><label>Email</label><input id="loginEmail" type="email" placeholder="example@mail.com" /></div>
-        <div class="input-group"><label>Password</label><input id="loginPass" type="password" placeholder="password" /></div>
+        
+        <div class="input-group">
+            <label>Password</label>
+            <div class="password-input-wrapper">
+                <input id="loginPass" type="password" placeholder="password" />
+                <button type="button" id="loginToggle" class="toggle-password" aria-label="Toggle password visibility">👁️</button>
+            </div>
+        </div>
         <div class="btn-group">
           <button class="btn primary" id="loginBtn">Login</button>
         </div>
-        <div class="text-link">
-          <button class="btn ghost" onclick="showAuthTab('register')">New User? Registration Now</button>
+        <div class="text-link" style="text-align: center; margin-top: 10px;">
+          <button class="btn ghost" style="width: 100%;" onclick="showAuthTab('register')">New User? Registration Now</button>
         </div>
       </div>`;
+      
+    // নতুন টগল ফাংশন কল করা
+    addPasswordToggle('loginPass', 'loginToggle'); 
+    
     setTimeout(()=> document.getElementById('loginBtn').onclick = async ()=> {
       const email = document.getElementById('loginEmail').value.trim();
       const pass = document.getElementById('loginPass').value;
@@ -1441,7 +1945,7 @@ function openAppRatingModal() {
         <h3>অ্যাপটি কেমন লাগছে?</h3>
         <p class="muted">অনুগ্রহ করে একটি রেটিং ও আপনার মতামত দিন। এটি আমাদের অ্যাপকে আরও উন্নত করতে সাহায্য করবে।</p>
         
-        <div id="starRatingContainer" style="font-size: 36px; margin: 20px 0; cursor: pointer; display: flex; justify-content: space-around;">
+        <div id="starRatingContainer" class="ratings" style="font-size: 36px; margin: 20px 0; cursor: pointer; display: flex; justify-content: space-around;">
           <span data-rating="1" title="Very Bad">★</span>
           <span data-rating="2" title="Bad">★</span>
           <span data-rating="3" title="Okay">★</span>
@@ -1449,7 +1953,7 @@ function openAppRatingModal() {
           <span data-rating="5" title="Very Good">★</span>
         </div>
         <div class="input-group" style="margin-top: 10px;">
-          <textarea id="ratingComment" rows="3" placeholder="এখানে আপনার মূল্যবান মন্তব্য লিখুন (ঐচ্ছিক)" style="width:100%;border-radius:8px;padding:8px;border:1px solid var(--glass-border);background:transparent;color:var(--white);"></textarea>
+          <textarea id="ratingComment" rows="3" placeholder="এখানে আপনার মূল্যবান মন্তব্য লিখুন (ঐচ্ছিক)" style="width:100%;border-radius:8px;padding:8px;border:1px solid var(--glass-border);background:var(--bg);color:var(--text-color);"></textarea>
         </div>
 
         <div class="btn-group" style="justify-content:center;">
@@ -1462,6 +1966,16 @@ function openAppRatingModal() {
     `;
     openModal(html);
     
+    // Apply theme-specific styles to the textarea
+    const ratingCommentTextarea = document.getElementById('ratingComment');
+    if (currentTheme === 'light') {
+        ratingCommentTextarea.style.background = '#f8fafc';
+        ratingCommentTextarea.style.border = '1px solid rgba(0,0,0,0.15)';
+    } else {
+        ratingCommentTextarea.style.background = 'var(--bg)';
+        ratingCommentTextarea.style.border = '1px solid var(--glass-border)';
+    }
+
     const starContainer = document.getElementById('starRatingContainer');
     const submitBtn = document.getElementById('submitAppRatingBtn');
     const ratingComment = document.getElementById('ratingComment');
@@ -1553,7 +2067,11 @@ function renderCalendar() {
 
         if (activeDateInput && activeDateInput.value) {
             const selectedDate = new Date(activeDateInput.value);
-            if (date.toDateString() === selectedDate.toDateString()) {
+            // Fix: Compare dates based on YYYY-MM-DD string to avoid time zone issues on date selection
+            const dateString = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+            const selectedDateString = `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`;
+            
+            if (dateString === selectedDateString) {
                 dateEl.classList.add('selected');
             }
         }
@@ -1563,7 +2081,11 @@ function renderCalendar() {
                 const y = date.getFullYear();
                 const m = String(date.getMonth() + 1).padStart(2, '0');
                 const d = String(date.getDate()).padStart(2, '0');
+                
+                const selectedDateISO = new Date(y, m - 1, d).toISOString();
+                
                 activeDateInput.value = `${y}-${m}-${d}`;
+                document.getElementById('donLastDisplay').value = `${y}-${m}-${d}`;
                 closeCalendarModal();
             }
         });
@@ -1582,6 +2104,8 @@ nextMonthBtn.addEventListener('click', () => {
 clearDateBtn.addEventListener('click', () => {
     if(activeDateInput) {
         activeDateInput.value = '';
+        const donLastDisplay = document.getElementById('donLastDisplay');
+        if (donLastDisplay) donLastDisplay.value = '';
         closeCalendarModal();
     }
 });
@@ -1644,6 +2168,21 @@ function openAddDonorForm(prefill){
   const donLastInput = document.getElementById('donLastInput');
   donLastDisplay.value = donLastInput.value;
   
+  // Apply theme-specific styles to the inputs in the modal dynamically
+  const modalInputs = document.querySelectorAll('.auth-form-container input, .auth-form-container select, .auth-form-container textarea');
+  modalInputs.forEach(input => {
+      if (currentTheme === 'light') {
+          input.style.background = '#f8fafc';
+          input.style.border = '1px solid rgba(0,0,0,0.15)';
+          input.style.color = 'var(--text-color)'; 
+      } else {
+          input.style.background = 'var(--bg)';
+          input.style.border = '1px solid var(--glass-border)';
+          input.style.color = 'var(--text-color)';
+      }
+  });
+
+
   donLastDisplay.addEventListener('click', () => {
       activeDateInput = donLastInput;
       const initialDate = donLastInput.value ? new Date(donLastInput.value) : new Date();
@@ -1657,6 +2196,7 @@ function openAddDonorForm(prefill){
         phone: document.getElementById('donPhone').value.trim(),
         blood: document.getElementById('donBlood').value,
         location: document.getElementById('donLocation').value.trim(),
+        // Save as ISO string for Firebase/storage consistency
         lastDonateDate: donLastInput.value ? new Date(donLastInput.value).toISOString() : null,
         willing: document.getElementById('donWilling').checked
       };
@@ -1693,8 +2233,18 @@ function openEditDonor(id){
 }
 function openEditProfile(){
   if(!currentUser) return openAuthModal('login');
-  openModal(`<h3>Edit Profile</h3><div style="margin-top:8px"><div class="auth-compact"><label class="muted small">Name</label><input id="editName" value="${escapeHtml(currentUser.displayName||'')}" /><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn primary" id="saveProfileBtn">Save</button></div></div></div>`);
+  openModal(`<h3>Edit Profile</h3><div style="margin-top:8px"><div class="auth-form-container"><label class="muted small">Name</label><input id="editName" value="${escapeHtml(currentUser.displayName||'')}" /><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn primary" id="saveProfileBtn">Save</button></div></div></div>`);
   setTimeout(()=> {
+    // Apply theme-specific styles to the input
+    const editNameInput = document.getElementById('editName');
+    if (currentTheme === 'light') {
+        editNameInput.style.background = '#f8fafc';
+        editNameInput.style.border = '1px solid rgba(0,0,0,0.15)';
+    } else {
+        editNameInput.style.background = 'var(--bg)';
+        editNameInput.style.border = '1px solid var(--glass-border)';
+    }
+    
     document.getElementById('saveProfileBtn').onclick = async ()=> {
       const name = document.getElementById('editName').value.trim();
       if(!name){ alert('Name লিখুন'); return; }
@@ -1708,13 +2258,13 @@ function openEditProfile(){
 aboutBtn.addEventListener('click', ()=> { 
   closeMenuFunc(); 
   openModal(`
-    <h3>About Blood</h3>
+    <h3>About RESCUE</h3>
     <div class="muted">
-      Blood অ্যাপটি তৈরি করা হয়েছে রক্তদাতা ও রক্ত প্রয়োজনদের মধ্যে একটি সহজ ও দ্রুত সংযোগ স্থাপনের জন্য। 
+      RESCUE  অ্যাপটি তৈরি করা হয়েছে রক্তদাতা ও রক্ত প্রয়োজনদের মধ্যে একটি সহজ ও দ্রুত সংযোগ স্থাপনের জন্য। 
       এখানে আপনি রক্তদাতাদের তালিকা দেখতে, রেটিং দিতে, কমেন্ট করতে এবং নতুন ডোনার রেজিস্টার করতে পারবেন। 
       এটি বিশেষভাবে মোবাইল ফ্রেন্ডলি এবং ইউজার-ফ্রেন্ডলি ডিজাইন করা হয়েছে। 
       উদ্দেশ্য হলো সময়মতো রক্তের প্রয়োজনীয়তা মেটানো এবং রক্তদাতাদের সাথে সহজ যোগাযোগ নিশ্চিত করা।
-      <h2> <a> Blood Team </a> কোনো প্রকার আর্থিক লেনদেন সাপোর্ট করে না, সুতরাং অর্থ লেনদেন এড়িয়ে চলুন </h2>
+      <h2> <a> RESCUE Team </a> কোনো প্রকার আর্থিক লেনদেন সাপোর্ট করে না, সুতরাং অর্থ লেনদেন এড়িয়ে চলুন </h2>
     </div>
     <div style="display:flex;justify-content:flex-end;margin-top:8px">
       <button class="btn ghost" onclick="closeModal()">Close</button>
@@ -1738,6 +2288,7 @@ guidelinesBtn.addEventListener('click', ()=> {
 });
 logoutBtn.addEventListener('click', ()=> {
   closeMenuFunc();
+  logoutReasonInput.value = ""; // Clear previous reason
   logoutReasonModal.style.display = 'flex';
 });
 if(searchInput){
@@ -1772,25 +2323,218 @@ function scrollToTop() {
     });
 }
 window.scrollToTop = scrollToTop;
-renderAll();
+
+function refreshDonors() {
+    loadAndRenderDonors();
+}
+window.refreshDonors = refreshDonors;
+
+function loadAndRenderDonors() {
+    donorsGrid.innerHTML = '';
+    
+    if (!currentUser) {
+        donorsLoginPrompt.style.display = 'block';
+        donorsRefreshPrompt.style.display = 'none';
+        noData.style.display = 'none';
+        return;
+    } else {
+        donorsLoginPrompt.style.display = 'none';
+        noData.style.display = 'block';
+        noData.textContent = "Data Is Updating";
+    }
+
+    donorsRef.off();
+
+    donorsRef.once('value').then(snapshot => {
+        donors = snapshot.val() || {};
+        const latestEmergencyPost = Object.values(allEmergencyPosts).sort((a,b)=>b.timestamp - a.timestamp)[0];
+        
+        donorsGrid.innerHTML = '';
+        const arr = Object.values(donors || {}).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        
+        if (latestEmergencyPost) {
+            const postEl = document.createElement('div');
+            postEl.className = 'emergency-card';
+            postEl.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <h3 style="margin: 0; color: white;">🚨 জরুরি রক্তের প্রয়োজন!</h3>
+                    <div class="blood-group-large">${latestEmergencyPost.blood}</div>
+                </div>
+                <p style="margin: 0; font-size: 16px;">
+                    <span style="font-weight: 600;">রোগী:</span> ${escapeHtml(latestEmergencyPost.patientName)}<br>
+                    	<span style="front-weight: 600;">রোগীর ঠিকানা:</span> ${escapeHtml(latesEmergencyPost.patientaddress)}<br>
+                    <span style="font-weight: 600;">বিস্তারিত:</span> ${escapeHtml(latestEmergencyPost.details)}
+                </p>
+                <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center;">
+                        <a href="tel:${encodeURIComponent(latestEmergencyPost.phone)}" class="btn ghost" style="color: white; border-color: rgba(255,255,255,0.4);">যোগাযোগ করুন</a>
+                        <div style="font-size: 12px; opacity: 0.7;">পোস্ট করেছেন: ${users[latestEmergencyPost.user] ? users[latestEmergencyPost.user].name : 'Unknown User'}</div>
+                    </div>
+            `;
+            donorsGrid.appendChild(postEl);
+        }
+
+        if (arr.length === 0) {
+            if (currentUser) {
+                donorsRefreshPrompt.style.display = 'block';
+                noData.textContent = translations[currentLang].noSearchResult;
+            }
+            noData.style.display = 'block';
+        } else {
+            noData.style.display = 'none';
+            donorsRefreshPrompt.style.display = 'none';
+            arr.forEach(d => donorsGrid.appendChild(renderCard(d)));
+        }
+    }).catch(error => {
+        console.error("Error fetching donors: ", error);
+        noData.textContent = "ডেটা লোড করতে সমস্যা হয়েছে।";
+        noData.style.display = 'block';
+        donorsRefreshPrompt.style.display = 'block';
+    });
+
+    donorsRef.on('value', snapshot => {
+        donors = snapshot.val() || {};
+        renderAll();
+    });
+}
+
 const logoutReasonModalElement = document.getElementById("logoutReasonModal");
 const logoutReasonInputElement = document.getElementById("logoutReasonInput");
 const logoutReasonSubmitButton = document.getElementById("logoutReasonSubmit");
+
 if(logoutReasonSubmitButton) {
+  // Logout reason is now OPTIONAL
   logoutReasonSubmitButton.addEventListener("click", () => {
     let reason = logoutReasonInputElement.value.trim();
-    if (reason === "") {
-      alert("কারণ লিখতে হবে!");
-      return;
+    
+    if (reason !== "") {
+        console.log("User logout reason (optional):", reason);
+        // You can send this reason to a log/analytics service here
     }
+
     firebase.auth().signOut().then(() => {
       alert("আপনি লগআউট হয়েছেন!");
       logoutReasonModalElement.style.display = "none";
+      logoutReasonInputElement.value = ""; 
     }).catch((error) => {
       console.error("Logout Error:", error);
+      alert("লগআউটে সমস্যা হয়েছে: " + error.message);
     });
   });
 }
+
+// Event listener for the big PLUS button on the Add page
+addPlus.addEventListener('click', () => {
+    addPlus.classList.add('spin-animation');
+    setTimeout(() => {
+        addPlus.classList.remove('spin-animation');
+    }, 600);
+
+    if (currentUser) {
+        openAddDonorForm();
+    } else {
+        openAuthModal('login');
+    }
+});
+// ... (The entire existing script content up to the `loadAndRenderDonors` function)
+
+// NEW: Normalization function for Bangla to English phonetic search
+function normalizeBanglaToEnglish(text) {
+    if (typeof text !== 'string') return '';
+    text = text.toLowerCase().trim();
+    
+    // Simple, common, and effective phonetic substitutions for Bengali
+    // This is not a perfect transliterator but covers common search use cases.
+    const map = {
+        'অ': 'o', 'আ': 'a', 'ই': 'i', 'ঈ': 'i', 'উ': 'u', 'ঊ': 'u', 'ঋ': 'ri',
+        'এ': 'e', 'ঐ': 'oi', 'ও': 'o', 'ঔ': 'ou',
+        
+        'ক': 'k', 'খ': 'kh', 'গ': 'g', 'ঘ': 'gh', 'ঙ': 'ng',
+        'চ': 'c', 'ছ': 'ch', 'জ': 'j', 'ঝ': 'jh', 'ঞ': 'n',
+        'ট': 't', 'ঠ': 'th', 'ড': 'd', 'ঢ': 'dh', 'ণ': 'n',
+        'ত': 't', 'থ': 'th', 'দ': 'd', 'ধ': 'dh', 'ন': 'n',
+        'প': 'p', 'ফ': 'f', 'ব': 'b', 'ভ': 'bh', 'ম': 'm',
+        'য': 'j', 'র': 'r', 'ল': 'l', 'শ': 'sh', 'ষ': 'sh', 'স': 's', 'হ': 'h',
+        'ড়': 'r', 'ঢ়': 'rh', 'য়': 'y',
+        'ৎ': 't', 'ং': 'ng', 'ঃ': 'h', 'ঁ': 'n',
+        
+        // Vowel signs (kar) - handled by the following logic, but included for completeness
+        // 'া': 'a', 'ি': 'i', 'ী': 'i', 'ু': 'u', 'ূ': 'u', 'ৃ': 'ri',
+        // 'ে': 'e', 'ৈ': 'oi', 'ো': 'o', 'ৌ': 'ou',
+        
+        // Numbers
+        '০': '0', '১': '1', '২': '2', '৩': '3', '৪': '4',
+        '৫': '5', '৬': '6', '৭': '7', '৮': '8', '৯': '9',
+    };
+
+    let normalizedText = '';
+    
+    // First pass: replace characters from the map
+    for (const char of text) {
+        normalizedText += map[char] || char;
+    }
+    
+    // Second pass: handle vowel signs (kar) and common conjuncts/nuances
+    normalizedText = normalizedText
+        .replace(/[া]/g, 'a') // a-kar
+        .replace(/[িী]/g, 'i') // i/ee-kar
+        .replace(/[ুূ]/g, 'u') // u/oo-kar
+        .replace(/[ে]/g, 'e') // e-kar
+        .replace(/[ৈ]/g, 'oi') // oi-kar
+        .replace(/[ো]/g, 'o') // o-kar
+        .replace(/[ৌ]/g, 'ou') // ou-kar
+        .replace(/[ৃ]/g, 'ri') // ri-kar
+        .replace(/kkh/g, 'kh') // kshya (ক্ষ) approximation
+        .replace(/r\b/g, 'ro'); // Final r/or
+        
+    // Remove all non-alphanumeric characters (including space) for consistent comparison
+    normalizedText = normalizedText.replace(/[^a-z0-9]/g, '');
+    
+    return normalizedText;
+}
+
+function renderSearchGrid(){
+  const rawQ = (searchInput && searchInput.value || '').trim().toLowerCase();
+  
+  // Normalize the user's search query
+  const normalizedQ = normalizeBanglaToEnglish(rawQ); 
+  
+  searchGrid.querySelector('.grid').innerHTML = ''; // Clear the grid for search results
+  
+  // Only proceed if user is logged in
+  if (!currentUser) {
+      return; 
+  }
+  
+  const arr = Object.values(donors || {}).sort((a,b)=> (b.createdAt||0) - (a.createdAt||0));
+  
+  const filtered = arr.filter(d=>{
+    // If no query, show all
+    if(!rawQ) return true; 
+
+    // 1. Check for a direct match (English or Bengali)
+    const directMatch = (d.name||'').toLowerCase().includes(rawQ) || 
+                        (d.location||'').toLowerCase().includes(rawQ) || 
+                        (d.blood||'').toLowerCase().includes(rawQ) || 
+                        (d.phone||'').toLowerCase().includes(rawQ);
+
+    if (directMatch) return true;
+
+    // 2. Check for a normalized (phonetic) match (English search for Bengali text)
+    if (normalizedQ.length > 0) {
+        const normalizedName = normalizeBanglaToEnglish(d.name);
+        const normalizedLocation = normalizeBanglaToEnglish(d.location);
+        
+        return normalizedName.includes(normalizedQ) || normalizedLocation.includes(normalizedQ);
+    }
+    
+    return false;
+  });
+  
+  if(filtered.length===0) noSearch.style.display='block'; else noSearch.style.display='none';
+  filtered.forEach(d => searchGrid.querySelector('.grid').appendChild(renderCard(d)));
+}
+// ... (Rest of the script continues)
+
 </script>
 </body>
 </html>
